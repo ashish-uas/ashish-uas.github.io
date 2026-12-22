@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ashish Karki | Aerospace Engineering</title>
+  <meta
+    name="description"
+    content="Personal academic website of Ashish Karki, Ph.D. student in Aerospace Engineering at the University of Kansas researching UAS flight dynamics, control, and atmospheric wind estimation."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #f2f0ea;
+      --text: #1e1e1c;
+      --muted: #5a5954;
+      --rule: #dfddd6;
+      --accent: #1e3a5f;
+      --accent-hover: #132742;
+      --max-w: 740px;
+      --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+      --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-decoration-color: rgba(30, 58, 95, 0.35);
+      text-underline-offset: 3px;
+      transition: color 0.15s ease, text-decoration-color 0.15s ease;
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+      text-decoration-color: var(--accent-hover);
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header & Nav */
+    header {
+      border-bottom: 1px solid var(--rule);
+      background-color: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 0;
+      gap: 16px;
+    }
+
+    .site-brand {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .site-brand:hover {
+      color: var(--accent);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    nav a {
+      font-size: 0.88rem;
+      color: var(--muted);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--text);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--rule);
+      border-radius: 3px;
+      padding: 5px 10px;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    /* Main Sections */
+    main {
+      padding: 56px 0 40px;
+    }
+
+    section {
+      padding: 36px 0;
+      border-top: 1px solid var(--rule);
+      scroll-margin-top: 72px;
+    }
+
+    section:first-child {
+      padding-top: 0;
+      border-top: none;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 4.2vw, 2.55rem);
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin: 0 0 8px;
+      color: var(--text);
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 500;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      margin: 0 0 20px;
+      color: var(--text);
+    }
+
+    h3 {
+      font-family: var(--font-sans);
+      font-size: 0.99rem;
+      font-weight: 600;
+      line-height: 1.4;
+      margin: 0 0 4px;
+      color: var(--text);
+    }
+
+    .subhead {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin: 26px 0 12px;
+    }
+
+    p {
+      margin: 0 0 14px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Hero / Intro */
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1fr 152px;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .subtitle {
+      font-size: 1.02rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .photo-figure {
+      margin: 0;
+      width: 152px;
+    }
+
+    .photo-frame {
+      position: relative;
+      width: 152px;
+      aspect-ratio: 4 / 5;
+      background-color: var(--surface);
+      border: 1px solid var(--rule);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .photo-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px;
+      color: var(--muted);
+    }
+
+    .photo-frame.missing img {
+      display: none;
+    }
+
+    .photo-frame.missing .photo-fallback {
+      display: flex;
+    }
+
+    .photo-initials {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .photo-note {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      line-height: 1.35;
+      color: var(--muted);
+    }
+
+    .profile-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      margin-top: 20px;
+      font-size: 0.9rem;
+    }
+
+    .profile-links a {
+      white-space: nowrap;
+    }
+
+    /* Project Figures */
+    .project-figure {
+      margin: 12px 0 0;
+    }
+
+    .figure-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .fig-frame {
+      background-color: var(--surface);
+      border: 1px solid var(--rule);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 112px;
+    }
+
+    .fig-frame img {
+      width: 100%;
+      height: auto;
+      max-height: 250px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .fig-frame.missing img {
+      display: none;
+    }
+
+    .fig-fallback {
+      display: none;
+      padding: 18px 14px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      line-height: 1.4;
+      color: var(--muted);
+    }
+
+    .fig-frame.missing .fig-fallback {
+      display: block;
+    }
+
+    .project-figure figcaption {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 6px;
+      line-height: 1.4;
+    }
+
+    /* Research Interests & Tools */
+    .interests-list {
+      margin: 12px 0 0;
+      padding-left: 20px;
+    }
+
+    .interests-list li {
+      margin-bottom: 6px;
+    }
+
+    .tools-block {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .tools-label {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 6px 16px;
+      font-size: 0.92rem;
+    }
+
+    .tools-key {
+      color: var(--muted);
+    }
+
+    .epigraph {
+      font-family: var(--font-serif);
+      font-style: italic;
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-top: 20px;
+    }
+
+    /* Publications */
+    .pub-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-btn {
+      background: transparent;
+      border: 1px solid var(--rule);
+      border-radius: 3px;
+      padding: 4px 11px;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--text);
+      border-color: var(--muted);
+    }
+
+    .filter-btn.active {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .pub-count {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .pub-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .pub-item {
+      display: grid;
+      grid-template-columns: 62px 1fr;
+      gap: 14px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .pub-item:first-child {
+      padding-top: 4px;
+    }
+
+    .pub-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .pub-year {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--muted);
+      padding-top: 2px;
+    }
+
+    .pub-title {
+      font-weight: 500;
+      font-size: 0.98rem;
+      line-height: 1.4;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .pub-authors {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.45;
+      margin-bottom: 4px;
+    }
+
+    .pub-authors strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .pub-venue {
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-style: italic;
+      margin-bottom: 8px;
+    }
+
+    .pub-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 14px;
+      font-size: 0.82rem;
+      font-family: var(--font-mono);
+    }
+
+    .pub-tag {
+      color: var(--muted);
+      border: 1px solid var(--rule);
+      padding: 1px 6px;
+      border-radius: 2px;
+      font-size: 0.74rem;
+      font-family: var(--font-mono);
+    }
+
+    .text-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--accent);
+      text-decoration: underline;
+      text-decoration-color: rgba(30, 58, 95, 0.35);
+      text-underline-offset: 2px;
+      cursor: pointer;
+    }
+
+    .text-btn:hover {
+      color: var(--accent-hover);
+      text-decoration-color: var(--accent-hover);
+    }
+
+    .bibtex-drawer {
+      display: none;
+      margin-top: 10px;
+      padding: 12px 14px;
+      background-color: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 3px;
+    }
+
+    .bibtex-drawer.open {
+      display: block;
+    }
+
+    .bibtex-drawer pre {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      line-height: 1.5;
+      color: var(--text);
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .bibtex-actions {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 8px;
+    }
+
+    /* Projects, Teaching & Background */
+    .entry-list {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .entry-item {
+      display: grid;
+      grid-template-columns: 132px 1fr;
+      gap: 16px;
+      align-items: baseline;
+    }
+
+    .entry-date {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .entry-body p {
+      font-size: 0.94rem;
+      color: var(--muted);
+      margin: 4px 0 0;
+    }
+
+    .entry-meta {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .course-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 8px 24px;
+      font-size: 0.93rem;
+    }
+
+    .course-code {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-right: 6px;
+    }
+
+    .personal-note {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--rule);
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 12px;
+    }
+
+    .contact-block h3 {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .contact-line {
+      font-size: 0.94rem;
+      margin-bottom: 4px;
+    }
+
+    .copy-pill {
+      margin-left: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--muted);
+      background: transparent;
+      border: 1px solid var(--rule);
+      border-radius: 2px;
+      padding: 1px 6px;
+      cursor: pointer;
+    }
+
+    .copy-pill:hover {
+      color: var(--text);
+      border-color: var(--muted);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background-color: var(--text);
+      color: var(--bg);
+      padding: 8px 16px;
+      border-radius: 3px;
+      font-size: 0.85rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 50;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--rule);
+      padding: 24px 0 40px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 20px;
+      }
+
+      main {
+        padding: 36px 0 28px;
+      }
+
+      .menu-toggle {
+        display: inline-block;
+      }
+
+      nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        padding-top: 12px;
+        border-top: 1px solid var(--rule);
+      }
+
+      nav.open {
+        display: flex;
+      }
+
+      .nav-inner {
+        flex-wrap: wrap;
+      }
+
+      .intro-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .photo-figure,
+      .photo-frame {
+        width: 128px;
+        order: -1;
+      }
+
+      .figure-pair {
+        grid-template-columns: 1fr;
+      }
+
+      .pub-item,
+      .entry-item {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+
+      .contact-grid,
+      .tools-grid {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+
+      .tools-key {
+        margin-top: 8px;
+        font-size: 0.84rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a href="#about" class="site-brand">Ashish Karki</a>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="siteNav">
+        Menu
+      </button>
+      <nav id="siteNav" aria-label="Primary navigation">
+        <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="#publications">Publications</a>
+        <a href="#projects">Projects</a>
+        <a href="#teaching">Teaching</a>
+        <a href="#background">Background</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="intro-grid">
+        <div>
+          <h1>Ashish Karki</h1>
+          <p class="subtitle">
+            Ph.D. Student in Aerospace Engineering, University of Kansas<br />
+            Lawrence, Kansas, USA
+          </p>
+          <p>
+            I am a doctoral student in the Department of Aerospace Engineering at the
+            <a href="https://ae.ku.edu/ae-graduate-students" target="_blank" rel="noopener">University of Kansas</a>
+            and a graduate student researcher at the
+            <a href="https://cresis.ku.edu/people/ashish-karki" target="_blank" rel="noopener">Center for Remote Sensing and Integrated Systems (CReSIS)</a>.
+            My work focuses on autonomous systems, primarily unmanned aircraft systems (UAS), flight dynamics, and control algorithms, from simulation to real-world flight testing, alongside prior work with ground robots (ABU Robocon) and CubeSats.
+          </p>
+          <p>
+            Previously, I served as a Lecturer in the Department of Mechanical and Aerospace Engineering at Tribhuvan University's Pulchowk Campus in Nepal (June 2022 to December 2024), teaching undergraduate aerospace engineering courses and mentoring student projects on fixed-wing and VTOL aircraft design, low-cost wind tunnel testing, and near-terrain UAV flight operations in mountainous environments.
+          </p>
+
+          <div class="profile-links">
+            <a href="mailto:ashish@ku.edu">Email</a>
+            <!-- Copy CV_AshishKarki_KUAE_04172026.pdf into assets/ for GitHub Pages -->
+            <a href="assets/CV_AshishKarki_KUAE_04172026.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+            <a href="https://scholar.google.com/citations?user=x8mmrDAAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+            <a href="https://orcid.org/0009-0000-5904-0056" target="_blank" rel="noopener">ORCID</a>
+            <a href="https://www.researchgate.net/profile/Ashish-Karki-4" target="_blank" rel="noopener">ResearchGate</a>
+            <a href="https://github.com/ashish-uas" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/ashishkarki91" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://x.com/ashishkarki91" target="_blank" rel="noopener">X</a>
+          </div>
+        </div>
+
+        <!-- Drive file: photo-profile.jpg -> copy to assets/photo-profile.jpg -->
+        <figure class="photo-figure">
+          <div class="photo-frame" data-asset-frame>
+            <img src="assets/photo-profile.jpg" alt="Ashish Karki" />
+            <div class="photo-fallback">
+              <span class="photo-initials">AK</span>
+              <span class="photo-note">assets/<br />photo-profile.jpg</span>
+            </div>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- RESEARCH -->
+    <section id="research">
+      <h2>Research Interests</h2>
+      <p>
+        I work at the intersection of experimental flight testing and modeling for small unmanned aircraft operating in realistic, unsteady outdoor environments.
+      </p>
+      <ul class="interests-list">
+        <li>UAS flight dynamics, system identification, and flight control</li>
+        <li>Multirotor horizontal wind velocity estimation and atmospheric boundary layer turbulence measurement</li>
+        <li>Near-terrain flight planning, performance analysis, and operations in complex mountainous terrain</li>
+        <li>Fixed-wing and hybrid VTOL aircraft conceptual design, stability, and flying qualities</li>
+        <li>State estimation, dynamical systems, and machine learning applied to UAS</li>
+        <li>PX4 and ArduPilot flight simulation, testing, and flight-test data analysis</li>
+      </ul>
+
+      <div class="tools-block">
+        <p class="tools-label">Tools, Software &amp; Languages</p>
+        <div class="tools-grid">
+          <div class="tools-key">Programming</div>
+          <div>Python, MATLAB, C (basic)</div>
+          <div class="tools-key">UAS Design &amp; Sim</div>
+          <div>XFLR5, OpenVSP, AAA, AVL, X-Plane, FlightGear, Gazebo, Simulink, PicaSim</div>
+          <div class="tools-key">Autopilot &amp; GCS</div>
+          <div>PX4, ArduPilot / ArduPlane, MAVLink, QGroundControl, Mission Planner</div>
+          <div class="tools-key">CAD &amp; CFD</div>
+          <div>SolidWorks, CATIA, AutoCAD, Ansys</div>
+          <div class="tools-key">Docs &amp; Workflow</div>
+          <div>LaTeX, Inkscape, Git, GitHub, VS Code, Spyder, Jupyter</div>
+          <div class="tools-key">Languages</div>
+          <div>English, Nepali, Hindi</div>
+        </div>
+      </div>
+
+      <p class="epigraph">“Find your trim and linearize.”</p>
+    </section>
+
+    <!-- PUBLICATIONS -->
+    <section id="publications">
+      <h2>Publications</h2>
+      <div class="pub-controls">
+        <div class="filter-group" role="tablist" aria-label="Filter publications by type">
+          <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button type="button" class="filter-btn" data-filter="journal" role="tab" aria-selected="false">Journal</button>
+          <button type="button" class="filter-btn" data-filter="conference" role="tab" aria-selected="false">Conference</button>
+          <button type="button" class="filter-btn" data-filter="preprint" role="tab" aria-selected="false">Preprint / Manuscript</button>
+        </div>
+        <span class="pub-count" id="pubCount">9 items</span>
+      </div>
+
+      <ul class="pub-list" id="pubList"></ul>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <h2>Selected Projects</h2>
+      <div class="entry-list">
+        <div class="entry-item">
+          <div class="entry-date">2025 to 2026</div>
+          <div class="entry-body">
+            <h3>Horizontal Wind Velocity Estimation with a Multirotor UAS</h3>
+            <div class="entry-meta">University of Kansas · CReSIS</div>
+            <p>
+              Experimental wind estimation using the KHawk Firewatch multirotor (~3.10 kg takeoff mass, 650 mm wheelbase, u-blox NEO-M8P-2 GNSS module), logging IMU (25 Hz), attitude (10 Hz), and GPS (5 Hz) data against a Campbell Scientific CSAT3B 3D sonic anemometer reference (100 Hz). Also includes UAS flight-test preparation over prescribed burns and open/closed-loop flight simulator development for fixed-wing and multirotor small UAS.
+            </p>
+          </div>
+        </div>
+
+        <div class="entry-item">
+          <div class="entry-date">2023 to 2025</div>
+          <div class="entry-body">
+            <h3>Near-Terrain Flight Feature Investigation Using UAS</h3>
+            <div class="entry-meta">AOARD funded · IOE Pulchowk Campus · Nijgadh &amp; Lete (Mustang), Nepal</div>
+            <p>
+              Numerical modeling and fixed-wing UAS flight testing (Skywalker X8) near sub-vertical topography in high-altitude Himalayan regions, evaluating climb performance, DEM-based autonomous flight planning, and proximity monitoring to mitigate CFIT risk.
+            </p>
+            <!-- Drive file: afosr6.png -> copy to assets/afosr6.png -->
+            <figure class="project-figure">
+              <div class="fig-frame" data-asset-frame>
+                <img src="assets/afosr6.png" alt="3D DEM terrain plot showing executed near-terrain flight path in Lete, Mustang" />
+                <div class="fig-fallback">Image slot: assets/afosr6.png<br />(3D DEM flight path plot)</div>
+              </div>
+              <figcaption>Executed DEM-based near-terrain flight path in Lete, Mustang, Nepal (AOARD study).</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="entry-item">
+          <div class="entry-date">2020 to 2024</div>
+          <div class="entry-body">
+            <h3>Twin-Boom Fixed-Wing UAS Research Platform (M.Sc. Thesis)</h3>
+            <div class="entry-meta">IOE Pulchowk Campus · Tribhuvan University</div>
+            <p>
+              Conceptual design, aerodynamic analysis, flight simulation in X-Plane 11, and flying quality assessment of a modular twin-boom fixed-wing UAS with inverted V-tail (11.8 kg MTOW, 2.5 m wingspan) built for aerial experiments.
+            </p>
+            <!-- Drive file: AC101.png -> copy to assets/AC101.png -->
+            <figure class="project-figure">
+              <div class="fig-frame" data-asset-frame>
+                <img src="assets/AC101.png" alt="Twin-boom fixed-wing UAS research platform with inverted V-tail" />
+                <div class="fig-fallback">Image slot: assets/AC101.png<br />(Twin-boom fixed-wing UAS)</div>
+              </div>
+              <figcaption>Twin-boom fixed-wing UAS research platform with inverted V-tail.</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="entry-item">
+          <div class="entry-date">2022 to 2023</div>
+          <div class="entry-body">
+            <h3>Blended-Wing Body UAS with VTOL Configuration</h3>
+            <div class="entry-meta">IOE Pulchowk Campus · Undergraduate project supervision</div>
+            <p>
+              Aerodynamic, stability, and flight test evaluation of a fixed-wing VTOL blended-wing body aircraft tested across pure fixed-wing, pure quadcopter, and hybrid VTOL flight modes.
+            </p>
+            <!-- Drive file: vtol bwb 1.png -> rename & copy to assets/vtol-bwb-1.png -->
+            <figure class="project-figure">
+              <div class="fig-frame" data-asset-frame>
+                <img src="assets/vtol-bwb-1.png" alt="Top-down view of hybrid VTOL blended-wing body UAS testbed" />
+                <div class="fig-fallback">Image slot: assets/vtol-bwb-1.png<br />(Drive file: vtol bwb 1.png)</div>
+              </div>
+              <figcaption>Top view of the hybrid VTOL blended-wing body UAS testbed.</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="entry-item">
+          <div class="entry-date">2018 to 2020</div>
+          <div class="entry-body">
+            <h3>Low-Cost Subsonic Wind Tunnel Force Measurement Setup</h3>
+            <div class="entry-meta">IOE Pulchowk Campus · Senior project &amp; preprint</div>
+            <p>
+              Four-bar linkage 2-axis force measurement apparatus for low-speed wind tunnels (12 m/s), validated on a NACA 4412 wing and semi-span blended-wing body model.
+            </p>
+            <!-- Drive file: wind tunnel 2.png -> rename & copy to assets/wind-tunnel-2.png -->
+            <figure class="project-figure">
+              <div class="fig-frame" data-asset-frame>
+                <img src="assets/wind-tunnel-2.png" alt="Two-axis four-bar linkage force balance with IMU sensor, NACA 4412 wing, and BWB model" />
+                <div class="fig-fallback">Image slot: assets/wind-tunnel-2.png<br />(Drive file: wind tunnel 2.png)</div>
+              </div>
+              <figcaption>Two-axis four-bar linkage force balance with IMU sensor, NACA 4412 wing, and BWB model.</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="entry-item">
+          <div class="entry-date">2022 to 2024</div>
+          <div class="entry-body">
+            <h3>Payload-Induced Oscillations of an Unmanned Rotorcraft System</h3>
+            <div class="entry-meta">IOE Pulchowk Campus · Researcher</div>
+            <p>
+              Pixhawk-based quadcopter (S500 frame) studying tethered payload oscillations across autonomous missions, analyzed in MATLAB.
+            </p>
+            <!-- Drive file: urs 1.png -> rename & copy to assets/urs-1.png -->
+            <figure class="project-figure">
+              <div class="fig-frame" data-asset-frame>
+                <img src="assets/urs-1.png" alt="S500 quadcopter carrying a tethered payload during oscillation flight tests" />
+                <div class="fig-fallback">Image slot: assets/urs-1.png<br />(Drive file: urs 1.png)</div>
+              </div>
+              <figcaption>S500 quadcopter carrying a tethered payload during oscillation flight tests.</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="entry-item">
+          <div class="entry-date">2024 to Present</div>
+          <div class="entry-body">
+            <h3>Autonomous Navigation Robots in Outdoor Environments</h3>
+            <div class="entry-meta">IOE Pulchowk Campus · Undergraduate project supervision</div>
+            <p>
+              Advising development of an autonomous mobile robot capable of outdoor navigation using LiDAR and vision-based SLAM.
+            </p>
+          </div>
+        </div>
+
+        <div class="entry-item">
+          <div class="entry-date">Ongoing</div>
+          <div class="entry-body">
+            <h3>Hyperlocal Multi-Rotor Based Pollutant Monitoring UAS</h3>
+            <div class="entry-meta">Atmospheric sensing &amp; UAS instrumentation</div>
+            <p>
+              Multi-rotor unmanned aircraft platform designed for hyperlocal air pollutant sampling and spatial measurement across low-altitude atmospheric environments.
+            </p>
+          </div>
+        </div>
+
+        <div class="entry-item">
+          <div class="entry-date">2021 to 2023</div>
+          <div class="entry-body">
+            <h3>Medifly &amp; Hyper-Local Air Pollution Monitoring UAS</h3>
+            <div class="entry-meta">IOE Pulchowk Campus · Undergraduate project supervision</div>
+            <p>
+              <strong>Medifly</strong> (high-lift autonomous UAS for remote medical supply delivery in Nepal) and a fixed-wing <strong>hyper-local air quality monitoring UAS</strong> integrated with DHT22 and PMS5003 sensors.
+            </p>
+          </div>
+        </div>
+
+        <div class="entry-item">
+          <div class="entry-date">Ongoing</div>
+          <div class="entry-body">
+            <h3>Software &amp; Analysis Toolkits</h3>
+            <div class="entry-meta">Listed on <a href="https://github.com/ashish-uas" target="_blank" rel="noopener">GitHub (@Ashish-UAS)</a> · Repositories not yet public</div>
+            <p>
+              <strong>NearTerrainFlightAnalysis</strong> (UAS flight-test data processing pipeline),
+              <strong>UAS-Dynamics-Toolkit</strong> (scripts for modeling, simulation, and control), and
+              <strong>Autonomy-Experiments</strong> (ML-based behavior analysis).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEACHING -->
+    <section id="teaching">
+      <h2>Teaching</h2>
+      <p class="subhead" style="margin-top: 0;">University of Kansas (Graduate Teaching Assistant)</p>
+      <ul class="course-list">
+        <li><span class="course-code">AE 550</span>Flight Dynamics I (Fall 2025)</li>
+        <li><span class="course-code">AE 551</span>Flight Dynamics II (Spring 2025)</li>
+      </ul>
+
+      <p class="subhead">IOE Pulchowk Campus, Tribhuvan University (2022 to 2024)</p>
+      <ul class="course-list">
+        <li><span class="course-code">AS607</span>Unmanned Aerial Vehicle Synthesis</li>
+        <li><span class="course-code">AS704</span>Aircraft Structures</li>
+        <li><span class="course-code">AS605</span>Aircraft Systems</li>
+        <li><span class="course-code">AS604</span>Aircraft Propulsion</li>
+        <li><span class="course-code">AS606</span>Fault Monitoring and Diagnosis</li>
+        <li><span class="course-code">ME155</span>Workshop Technology</li>
+        <li><span class="course-code">ME154</span>Engineering Drawing</li>
+      </ul>
+      <p style="font-size: 0.9rem; color: var(--muted); margin-top: 14px;">
+        Previously at Himalaya College of Engineering (May 2021 to June 2022), also taught thermodynamics, heat transfer, workshop technology, engineering drawing, thermodynamics laboratory, and manufacturing workshop.
+      </p>
+    </section>
+
+    <!-- BACKGROUND -->
+    <section id="background">
+      <h2>Background</h2>
+
+      <p class="subhead" style="margin-top: 0;">Education</p>
+      <div class="entry-list">
+        <div class="entry-item">
+          <div class="entry-date">Jan 2025 to Present</div>
+          <div class="entry-body">
+            <h3>Ph.D. in Aerospace Engineering (Student)</h3>
+            <div class="entry-meta">University of Kansas · Lawrence, KS, USA</div>
+            <p>Graduate student researcher affiliated with CReSIS, Nichols Hall.</p>
+          </div>
+        </div>
+
+        <div class="entry-item">
+          <div class="entry-date">Jan 2022</div>
+          <div class="entry-body">
+            <h3>M.Sc. in Mechanical Systems Design &amp; Engineering</h3>
+            <div class="entry-meta">Pulchowk Campus, IOE, Tribhuvan University · Lalitpur, Nepal</div>
+            <p>Thesis: <em>Design, Aerodynamic Analysis and Flight Simulation of a Twin-Boom Fixed-Wing UAS</em>.</p>
+          </div>
+        </div>
+
+        <div class="entry-item">
+          <div class="entry-date">Feb 2018</div>
+          <div class="entry-body">
+            <h3>B.E. in Mechanical Engineering (Minor: Aerospace Engineering)</h3>
+            <div class="entry-meta">Pulchowk Campus, IOE, Tribhuvan University · Lalitpur, Nepal</div>
+            <p>Major Project: <em>Experimental Study of Low-Speed Subsonic Wind Tunnel and Case Study of BWB Models</em>.</p>
+          </div>
+        </div>
+      </div>
+
+      <p class="subhead">Appointments &amp; Experience</p>
+      <div class="entry-list">
+        <div class="entry-item">
+          <div class="entry-date">Summer 2025 &amp; Spring 2026</div>
+          <div class="entry-body">
+            <h3>Graduate Research Assistant</h3>
+            <div class="entry-meta">Department of Aerospace Engineering, University of Kansas · Lawrence, KS</div>
+            <p>Open- and closed-loop flight simulator development for fixed-wing and multirotor small UAS (Summer 2025); multirotor horizontal wind estimation algorithm development and UAS flight tests over prescribed burns (Spring 2026).</p>
+          </div>
+        </div>
+
+        <div class="entry-item">
+          <div class="entry-date">Spring &amp; Fall 2025</div>
+          <div class="entry-body">
+            <h3>Graduate Teaching Assistant</h3>
+            <div class="entry-meta">Department of Aerospace Engineering, University of Kansas · Lawrence, KS</div>
+            <p>Supported undergraduate courses Flight Dynamics II (AE 551, Spring 2025) and Flight Dynamics I (AE 550, Fall 2025).</p>
+          </div>
+        </div>
+
+        <div class="entry-item">
+          <div class="entry-date">Jun 2022 to Dec 2024</div>
+          <div class="entry-body">
+            <h3>Lecturer</h3>
+            <div class="entry-meta">Pulchowk Campus, IOE, Tribhuvan University · Lalitpur, Nepal</div>
+            <p>Taught undergraduate aerospace courses and supervised UAS design, development, flight testing, and aerial experiment projects.</p>
+          </div>
+        </div>
+
+        <div class="entry-item">
+          <div class="entry-date">May 2021 to Jun 2022</div>
+          <div class="entry-body">
+            <h3>Lecturer</h3>
+            <div class="entry-meta">Himalaya College of Engineering, Tribhuvan University · Lalitpur, Nepal</div>
+          </div>
+        </div>
+
+        <div class="entry-item">
+          <div class="entry-date">Jan 2018 to Dec 2019</div>
+          <div class="entry-body">
+            <h3>Mechanical Engineer</h3>
+            <div class="entry-meta">GRIT Engineering Pvt. Ltd. · Lalitpur, Nepal</div>
+            <p>Worked on aerial mapping and mechanical systems including rotating chairs for <em>The Voice of Nepal</em>.</p>
+          </div>
+        </div>
+
+        <div class="entry-item">
+          <div class="entry-date">Jun 2017 to Dec 2017</div>
+          <div class="entry-body">
+            <h3>Engineering Intern</h3>
+            <div class="entry-meta">Paaila Technology (Robotics and AI Company) · Lalitpur, Nepal</div>
+            <p>Contributed to <em>Pari 2.0</em> (assistant humanoid robot) and <em>Ginger</em> (waiter robot for a robotic restaurant).</p>
+          </div>
+        </div>
+      </div>
+
+      <p class="subhead">Scholarships &amp; Awards</p>
+      <div class="entry-list">
+        <div class="entry-item">
+          <div class="entry-date">2025</div>
+          <div class="entry-body">
+            <h3>Lan Aero Eng Scholarship</h3>
+            <div class="entry-meta">KU Aerospace Engineering · Lawrence, KS</div>
+          </div>
+        </div>
+
+        <div class="entry-item">
+          <div class="entry-date">Jul to Sep 2023</div>
+          <div class="entry-body">
+            <h3>AOTS Scholarship</h3>
+            <div class="entry-meta">Association of Overseas Technical Cooperation and Sustainable Partnership · Tokyo, Japan</div>
+            <p>Full scholarship for “Space Engineering Education Method” and CubeSat Leadership Training Program (CLTP 12) at Nihon University.</p>
+          </div>
+        </div>
+
+        <div class="entry-item">
+          <div class="entry-date">2019 to 2021</div>
+          <div class="entry-body">
+            <h3>IOE M.Sc. Regular Scholarship</h3>
+            <div class="entry-meta">Pulchowk Campus, IOE · Ranked 2nd in IOE M.Sc. Entrance Exam (2019)</div>
+          </div>
+        </div>
+
+        <div class="entry-item">
+          <div class="entry-date">2013 to 2017</div>
+          <div class="entry-body">
+            <h3>Golden Jubilee Scholarship</h3>
+            <div class="entry-meta">Embassy of India in Nepal</div>
+          </div>
+        </div>
+
+        <div class="entry-item">
+          <div class="entry-date">2013 to 2017</div>
+          <div class="entry-body">
+            <h3>IOE BE Regular Scholarship</h3>
+            <div class="entry-meta">Pulchowk Campus, IOE · Ranked 30th in IOE BE Entrance Exam (2013)</div>
+          </div>
+        </div>
+      </div>
+
+      <p class="subhead">Training, Service &amp; Competitions</p>
+      <div class="entry-list">
+        <div class="entry-item">
+          <div class="entry-date">Jul to Sep 2023</div>
+          <div class="entry-body">
+            <h3>CubeSat Leadership Training Program (CLTP 12)</h3>
+            <div class="entry-meta">Trainee · Nihon University, Japan (AOTS Scholarship / UNISEC)</div>
+          </div>
+        </div>
+
+        <div class="entry-item">
+          <div class="entry-date">Dec 2022</div>
+          <div class="entry-body">
+            <h3>17th VETOMAC Conference</h3>
+            <div class="entry-meta">Organizing Committee · IOE Pulchowk Campus, Nepal</div>
+          </div>
+        </div>
+
+        <div class="entry-item">
+          <div class="entry-date">2015 to 2024</div>
+          <div class="entry-body">
+            <h3>ABU Robocon</h3>
+            <div class="entry-meta">Instructor (2024, Vietnam) · Team Leader (2016, Thailand) · Team Member (2015, Indonesia)</div>
+            <p>Nepal team honors include the Tokyo Electron Award (2024), Best Engineering &amp; Panasonic Awards (2016), and Best Idea &amp; Mabuchi Motor Awards (2015).</p>
+          </div>
+        </div>
+
+        <div class="entry-item">
+          <div class="entry-date">2015</div>
+          <div class="entry-body">
+            <h3>“Chharito Ghar” Earthquake Relief Initiative</h3>
+            <div class="entry-meta">Volunteer · Robotics Club Members, Nepal</div>
+            <p>Designed, fabricated, and installed 300 temporary relief shelters following the 2015 Nepal earthquake.</p>
+          </div>
+        </div>
+      </div>
+
+      <p class="personal-note">
+        Outside the lab: Arsenal FC, good coffee, exploring cafes, cooking, and working out.
+      </p>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <h2>Contact</h2>
+      <div class="contact-grid">
+        <div class="contact-block">
+          <h3>Email</h3>
+          <div class="contact-line">
+            <a href="mailto:ashish@ku.edu">ashish@ku.edu</a>
+            <button type="button" class="copy-pill" data-copy="ashish@ku.edu">Copy</button>
+          </div>
+          <div class="contact-line">
+            <a href="mailto:ashish.karki.uas@gmail.com">ashish.karki.uas@gmail.com</a>
+            <button type="button" class="copy-pill" data-copy="ashish.karki.uas@gmail.com">Copy</button>
+          </div>
+          <div class="contact-line">
+            <a href="mailto:ashish.karki@pcampus.edu">ashish.karki@pcampus.edu</a>
+            <button type="button" class="copy-pill" data-copy="ashish.karki@pcampus.edu">Copy</button>
+          </div>
+        </div>
+
+        <div class="contact-block">
+          <h3>Office</h3>
+          <div class="contact-line">1530 W. 15th St., Room 2130 (Learned Hall)</div>
+          <div class="contact-line">Lawrence, KS 66045</div>
+          <div class="contact-line" style="margin-top: 10px;">
+            <a href="https://github.com/ashish-uas" target="_blank" rel="noopener">GitHub</a> ·
+            <a href="https://www.linkedin.com/in/ashishkarki91" target="_blank" rel="noopener">LinkedIn</a> ·
+            <a href="https://x.com/ashishkarki91" target="_blank" rel="noopener">X</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>Ashish Karki · Lawrence, KS</span>
+      <span>Last updated December 2026 · <a href="#about">Back to top</a></span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const publications = [
+      {
+        id: "aiaa-scitech-2026",
+        year: "2026",
+        type: "preprint",
+        typeLabel: "Submitted Manuscript",
+        title: "Horizontal Wind Velocity Estimation Using a Small Multirotor UAS",
+        authors: "<strong>Ashish Karki</strong> (co-author list pending finalization)",
+        venue: "AIAA SciTech Forum (submitted manuscript; minor revisions completed December 2026)",
+        links: [],
+        bibtex: `@inproceedings{karki2026wind,\n  author    = {Karki, Ashish},\n  title     = {Horizontal Wind Velocity Estimation Using a Small Multirotor UAS},\n  booktitle = {AIAA SciTech Forum},\n  year      = {2026},\n  note      = {Submitted manuscript}\n}`
+      },
+      {
+        id: "unmanned-systems-2026",
+        year: "2026",
+        type: "journal",
+        typeLabel: "Journal Article",
+        title: "Aerodynamic and Stability Analysis of a VTOL Blended-Wing Body UAS with Experimental Flight Testing",
+        authors: "Mahesh Bhattarai, Nabin Bhandari, Roshani Sah, <strong>Ashish Karki</strong>",
+        venue: "Unmanned Systems, March 2026",
+        links: [
+          { label: "DOI: 10.1142/S2301385027500713", url: "https://www.worldscientific.com/doi/10.1142/S2301385027500713" }
+        ],
+        bibtex: `@article{bhattarai2026vtol,\n  author  = {Bhattarai, Mahesh and Bhandari, Nabin and Sah, Roshani and Karki, Ashish},\n  title   = {Aerodynamic and Stability Analysis of a VTOL Blended-Wing Body UAS with Experimental Flight Testing},\n  journal = {Unmanned Systems},\n  year    = {2026},\n  doi     = {10.1142/S2301385027500713}\n}`
+      },
+      {
+        id: "journal-aircraft-2025",
+        year: "2025/26",
+        type: "journal",
+        typeLabel: "Journal Article",
+        title: "Near-Terrain Flight Operations and Performance of Unmanned Aerial Vehicles",
+        authors: "Nabin Bhandari, Pratibha Bhandari, Nishchal Poudel, <strong>Ashish Karki</strong>, Sudip Bhattrai",
+        venue: "Journal of Aircraft, 63(2), 631 to 643 (online November 2025; print 2026)",
+        links: [
+          { label: "DOI: 10.2514/1.C038411", url: "https://arc.aiaa.org/doi/10.2514/1.C038411" }
+        ],
+        bibtex: `@article{bhandari2026nearterrain,\n  author  = {Bhandari, Nabin and Bhandari, Pratibha and Poudel, Nishchal and Karki, Ashish and Bhattrai, Sudip},\n  title   = {Near-Terrain Flight Operations and Performance of Unmanned Aerial Vehicles},\n  journal = {Journal of Aircraft},\n  volume  = {63},\n  number  = {2},\n  pages   = {631--643},\n  year    = {2026},\n  doi     = {10.2514/1.C038411}\n}`
+      },
+      {
+        id: "aiaa-aviation-2024",
+        year: "2024",
+        type: "conference",
+        typeLabel: "Conference Paper",
+        title: "Near-Terrain Flight Operations and Performance of UAVs",
+        authors: "Nabin Bhandari, Pratibha Bhandari, Nishchal Poudel, <strong>Ashish Karki</strong>, Sudip Bhattrai",
+        venue: "AIAA AVIATION Forum and ASCEND 2024, AIAA Paper 2024-4394",
+        links: [
+          { label: "ResearchGate", url: "https://www.researchgate.net/publication/384223495_Near-Terrain_Flight_Operations_and_Performance_of_UAVs" }
+        ],
+        bibtex: `@inproceedings{bhandari2024nearterrain,\n  author    = {Bhandari, Nabin and Bhandari, Pratibha and Poudel, Nishchal and Karki, Ashish and Bhattrai, Sudip},\n  title     = {Near-Terrain Flight Operations and Performance of UAVs},\n  booktitle = {AIAA AVIATION Forum and ASCEND 2024},\n  year      = {2024},\n  doi       = {10.2514/6.2024-4394},\n  note      = {AIAA Paper 2024-4394}\n}`
+      },
+      {
+        id: "vetomac-2024",
+        year: "2022/24",
+        type: "conference",
+        typeLabel: "Conference Paper",
+        title: "Dynamic Characteristics and Flying Quality Assessment of Twin-Boom Fixed-Wing Unmanned Aerial System",
+        authors: "<strong>Ashish Karki</strong>, Kamal Darlami, Sudip Bhattrai",
+        venue: "Proceedings of the 17th International Conference on Vibration Engineering and Technology of Machinery (VETOMAC 17)",
+        links: [
+          { label: "ResearchGate", url: "https://www.researchgate.net/publication/383859721_Dynamic_Characteristics_and_Flying_Quality_Assessment_of_Twin-Boom_Fixed-Wing_Unmanned_Aerial_System" }
+        ],
+        bibtex: `@inproceedings{karki2024twinboom,\n  author    = {Karki, Ashish and Darlami, Kamal and Bhattrai, Sudip},\n  title     = {Dynamic Characteristics and Flying Quality Assessment of Twin-Boom Fixed-Wing Unmanned Aerial System},\n  booktitle = {Proceedings of the 17th International Conference on Vibration Engineering and Technology of Machinery (VETOMAC 17)},\n  year      = {2024}\n}`
+      },
+      {
+        id: "vetomac-payload",
+        year: "2022",
+        type: "conference",
+        typeLabel: "Conference Paper",
+        title: "Experimental Evaluation of Payload Induced Oscillations of an Unmanned Rotorcraft System",
+        authors: "Bimal Bhattarai, Biman Rimal, <strong>Ashish Karki</strong>, Sudip Bhattrai",
+        venue: "Proceedings of the 17th International Conference on Vibration Engineering and Technology of Machinery (VETOMAC 17)",
+        links: [],
+        bibtex: `@inproceedings{bhattarai2022payload,\n  author    = {Bhattarai, Bimal and Rimal, Biman and Karki, Ashish and Bhattrai, Sudip},\n  title     = {Experimental Evaluation of Payload Induced Oscillations of an Unmanned Rotorcraft System},\n  booktitle = {Proceedings of the 17th International Conference on Vibration Engineering and Technology of Machinery (VETOMAC 17)},\n  year      = {2022}\n}`
+      },
+      {
+        id: "jiee-2023",
+        year: "2023",
+        type: "journal",
+        typeLabel: "Journal Article",
+        title: "Existing and Alternative Air Pollution Monitoring Platforms in Nepal: A Systematic Review",
+        authors: "P. M. Shrestha, S. Bhattrai, K. Darlami, <strong>A. Karki</strong>, and R. C. Prajapati",
+        venue: "Journal of Innovations in Engineering Education, 6(1), 60 to 76",
+        links: [
+          { label: "DOI: 10.3126/jiee.v6i1.42452", url: "https://doi.org/10.3126/jiee.v6i1.42452" }
+        ],
+        bibtex: `@article{shrestha2023airpollution,\n  author  = {Shrestha, P. M. and Bhattrai, S. and Darlami, K. and Karki, A. and Prajapati, R. C.},\n  title   = {Existing and Alternative Air Pollution Monitoring Platforms in Nepal: A Systematic Review},\n  journal = {Journal of Innovations in Engineering Education},\n  volume  = {6},\n  number  = {1},\n  pages   = {60--76},\n  year    = {2023},\n  doi     = {10.3126/jiee.v6i1.42452}\n}`
+      },
+      {
+        id: "ioe-2022",
+        year: "2021/22",
+        type: "conference",
+        typeLabel: "Conference Paper",
+        title: "Conceptual Design and Stability Analysis of a Fixed-Wing UAS Research Platform for Aerial Experiments",
+        authors: "<strong>Ashish Karki</strong>, Kamal Darlami, Sudip Bhattrai",
+        venue: "Proceedings of the 10th IOE Graduate Conference, 10(1), 41 to 47",
+        links: [
+          { label: "PDF (IOE)", url: "http://conference.ioe.edu.np/publications/ioegc10/ioegc-10-006-10009.pdf" },
+          { label: "ResearchGate", url: "https://www.researchgate.net/publication/359186587_Conceptual_Design_and_Stability_Analysis_of_a_Fixed_Wing_UAS_Research_Platform_for_Aerial_Experiments" }
+        ],
+        bibtex: `@inproceedings{karki2022conceptual,\n  author    = {Karki, Ashish and Darlami, Kamal and Bhattrai, Sudip},\n  title     = {Conceptual Design and Stability Analysis of a Fixed-Wing UAS Research Platform for Aerial Experiments},\n  booktitle = {Proceedings of the 10th IOE Graduate Conference},\n  volume    = {10},\n  number    = {1},\n  pages     = {41--47},\n  year      = {2022}\n}`
+      },
+      {
+        id: "wind-tunnel-preprint",
+        year: "2020",
+        type: "preprint",
+        typeLabel: "Preprint",
+        title: "Design and Experimental Verification of a Reliable and Lightweight Force Measurement Setup for Low-Cost Subsonic Wind Tunnels",
+        authors: "Aseem P. Subedi, <strong>Ashish Karki</strong>, Sangam Timilsina, Sudip Bhattrai",
+        venue: "Preprint (ResearchGate)",
+        links: [
+          { label: "ResearchGate", url: "https://www.researchgate.net/publication/359278949_Design_and_experimental_verification_of_a_reliable_and_lightweight_force_measurement_setup_for_low-cost_subsonic_wind_tunnels" }
+        ],
+        bibtex: `@misc{subedi2020windtunnel,\n  author = {Subedi, Aseem P. and Karki, Ashish and Timilsina, Sangam and Bhattrai, Sudip},\n  title  = {Design and Experimental Verification of a Reliable and Lightweight Force Measurement Setup for Low-Cost Subsonic Wind Tunnels},\n  year   = {2020},\n  note   = {Preprint}\n}`
+      }
+    ];
+
+    const pubListEl = document.getElementById("pubList");
+    const pubCountEl = document.getElementById("pubCount");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const toastEl = document.getElementById("toast");
+    let toastTimer = null;
+
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove("show");
+      }, 2400);
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(
+          () => showToast(successMsg),
+          () => fallbackCopy(text, successMsg)
+        );
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "absolute";
+      textarea.style.left = "-9999px";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg);
+      } catch (e) {
+        showToast("Could not copy automatically");
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function renderPublications(filter) {
+      const filtered =
+        filter === "all"
+          ? publications
+          : publications.filter((p) => p.type === filter);
+
+      pubCountEl.textContent = `${filtered.length} ${filtered.length === 1 ? "item" : "items"}`;
+
+      pubListEl.innerHTML = filtered
+        .map((pub) => {
+          const linksHtml = pub.links
+            .map(
+              (link) =>
+                `<a href="${link.url}" target="_blank" rel="noopener">${link.label}</a>`
+            )
+            .join("");
+
+          return `
+            <li class="pub-item" data-id="${pub.id}">
+              <div class="pub-year">${pub.year}</div>
+              <div>
+                <div class="pub-title">${pub.title}</div>
+                <div class="pub-authors">${pub.authors}</div>
+                <div class="pub-venue">${pub.venue}</div>
+                <div class="pub-meta">
+                  <span class="pub-tag">${pub.typeLabel}</span>
+                  ${linksHtml}
+                  <button type="button" class="text-btn toggle-bib" data-bib-id="${pub.id}">BibTeX</button>
+                </div>
+                <div class="bibtex-drawer" id="bib-${pub.id}">
+                  <pre>${pub.bibtex.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</pre>
+                  <div class="bibtex-actions">
+                    <button type="button" class="copy-pill copy-bib" data-bib-id="${pub.id}">Copy BibTeX</button>
+                  </div>
+                </div>
+              </div>
+            </li>
+          `;
+        })
+        .join("");
+    }
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => {
+          b.classList.remove("active");
+          b.setAttribute("aria-selected", "false");
+        });
+        btn.classList.add("active");
+        btn.setAttribute("aria-selected", "true");
+        renderPublications(btn.dataset.filter);
+      });
+    });
+
+    pubListEl.addEventListener("click", (e) => {
+      const toggleBtn = e.target.closest(".toggle-bib");
+      if (toggleBtn) {
+        const id = toggleBtn.dataset.bibId;
+        const drawer = document.getElementById(`bib-${id}`);
+        if (drawer) {
+          drawer.classList.toggle("open");
+        }
+        return;
+      }
+
+      const copyBibBtn = e.target.closest(".copy-bib");
+      if (copyBibBtn) {
+        const id = copyBibBtn.dataset.bibId;
+        const pub = publications.find((p) => p.id === id);
+        if (pub) {
+          copyText(pub.bibtex, "BibTeX copied to clipboard");
+        }
+      }
+    });
+
+    document.querySelectorAll("[data-copy]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        copyText(btn.dataset.copy, `Copied ${btn.dataset.copy}`);
+      });
+    });
+
+    // Clean fallback for image slots when local assets/ files aren't mounted yet
+    document.querySelectorAll("[data-asset-frame] img").forEach((img) => {
+      img.addEventListener("error", () => {
+        img.parentElement.classList.add("missing");
+      });
+      if (img.complete && img.naturalWidth === 0) {
+        img.parentElement.classList.add("missing");
+      }
+    });
+
+    // Mobile menu toggle
+    const menuToggle = document.getElementById("menuToggle");
+    const siteNav = document.getElementById("siteNav");
+    menuToggle.addEventListener("click", () => {
+      const isOpen = siteNav.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    siteNav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        if (siteNav.classList.contains("open")) {
+          siteNav.classList.remove("open");
+          menuToggle.setAttribute("aria-expanded", "false");
+        }
+      });
+    });
+
+    renderPublications("all");
+  </script>
+</body>
+</html>
