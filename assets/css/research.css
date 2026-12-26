@@ -19,14 +19,14 @@ a:focus-visible, summary:focus-visible { outline: 2px solid currentColor; outlin
 .masthead__inner-wrap, #main, .page__footer footer { max-width: 1280px; padding-inline: clamp(16px, 4vw, 56px); }
 .masthead__inner-wrap { display: flex; align-items: center; justify-content: space-between; padding-block: 16px; }
 .masthead__inner-wrap::after, #main::after { display: none; }
-.brand, .author__name { color: var(--ink); font: bold 1.5rem/1.15 var(--serif); text-decoration: none; }
-.masthead nav { display: flex; gap: clamp(14px, 3vw, 36px); font-size: .93rem; }
+.brand { color: var(--ink); font: bold 1.5rem/1.15 var(--serif); text-decoration: none; }
+.masthead nav { display: flex; flex-wrap: wrap; gap: clamp(14px, 3vw, 36px); font-size: .93rem; }
 .masthead nav a { color: var(--ink); }
 .masthead nav a:hover, .masthead a[aria-current] { text-decoration: underline; }
 #main { margin: 34px auto 60px; display: grid; grid-template-columns: minmax(160px, .24fr) minmax(0,1fr); gap: clamp(20px,4vw,64px); }
 .sidebar.sticky { position: sticky; top: 92px; bottom: auto; padding: 0; margin: 0; float: none; width: auto; align-self: start; max-height: calc(100vh - 105px); }
 .author__content { display: block; padding: 0; }
-.sidebar .author__name { display: block; font-size: 1.55rem; }
+.sidebar .profile-portrait { display: block; width: min(100%, 180px); height: auto; border-radius: 4px; }
 .sidebar .author__bio { display: block; margin: 10px 0; color: var(--ink); font-size: .96rem; }
 .sidebar .affiliation, .profile-links { color: var(--muted); font-size: .86rem; }
 .profile-links { border-top: 1px solid var(--rule); padding-top: 15px; display: grid; gap: 8px; }
@@ -73,13 +73,21 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
   gap: 16px;
   margin-block: 16px;
 }
+.gallery-album + .gallery-album { margin-top: 36px; }
+.gallery-album h2 { margin-top: 0; }
+.gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 24px; }
+.gallery-grid figure { display: block; margin: 0; }
+.gallery-grid a { display: block; }
+.gallery-grid img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.gallery-grid figcaption { margin-top: 8px; }
 .course-code { font-weight: 600; padding-right: .7em; }
 .page__footer { position: static; margin: 0; background: #edf1ed; }
 .page__footer footer { padding-block: 18px; }
 @media (max-width: 790px) {
   #main { display: block; margin-top: 20px; }
   .sidebar.sticky { position: static; max-height: none; overflow: visible; margin-bottom: 20px; }
-  .sidebar .author__name { display: none; }
+  .sidebar aside { display: grid; grid-template-columns: 66px 1fr; gap: 0 14px; align-items: center; }
+  .sidebar .profile-portrait { grid-row: span 2; }
   .sidebar .author__bio, .sidebar .affiliation { display: inline; font-size: .85rem; }
   .affiliation::before { content: ' · '; }
   .affiliation br { display: none; }
